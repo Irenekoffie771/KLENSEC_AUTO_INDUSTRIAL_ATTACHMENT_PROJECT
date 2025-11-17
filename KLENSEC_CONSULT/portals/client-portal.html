@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Client Portal - Klensec Auto</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../style.css">
+    <style>
+        .client-dashboard { padding: 2rem 0; }
+        .quick-actions { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 2rem; }
+        .action-card { 
+            background: white; 
+            padding: 1.5rem; 
+            border-radius: 10px; 
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1); 
+            text-align: center; 
+            transition: transform 0.3s;
+            border-top: 4px solid var(--accent);
+        }
+        .action-card:hover { transform: translateY(-5px); }
+        
+        .service-timeline { 
+            background: white; 
+            padding: 1.5rem; 
+            border-radius: 10px; 
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1); 
+            margin-bottom: 2rem; 
+        }
+        
+        .timeline-item { 
+            display: flex; 
+            align-items: center; 
+            padding: 1rem; 
+            border-left: 4px solid var(--accent); 
+            margin-bottom: 1rem; 
+            background: var(--light);
+            border-radius: 0 8px 8px 0;
+            transition: all 0.3s;
+        }
+        
+        .timeline-item:hover {
+            transform: translateX(5px);
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+        
+        .vehicle-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
+        .vehicle-card { 
+            background: white; 
+            padding: 1.5rem; 
+            border-radius: 10px; 
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+            border-left: 4px solid var(--accent);
+        }
+        
+        .vehicle-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .client-tabs {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 0.5rem;
+        }
+        
+        .client-tab {
+            padding: 0.75rem 1.5rem;
+            background: none;
+            border: none;
+            border-radius: 6px 6px 0 0;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+        
+        .client-tab.active {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .booking-wizard {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+        }
+        
+        .wizard-step {
+            display: none;
+        }
+        
+        .wizard-step.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .service-option {
+            border: 2px solid #e9ecef;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .service-option:hover {
+            border-color: var(--accent);
+            background: var(--light);
+        }
+        
+        .service-option.selected {
+            border-color: var(--accent);
+            background: var(--light);
+        }
+        
+        .loyalty-rewards {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+        }
+        
+        .reward-item {
+            background: rgba(255,255,255,0.2);
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            backdrop-filter: blur(10px);
+        }
+        
+        .service-progress {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+        }
+        
+        .progress-tracker {
+            display: flex;
+            justify-content: space-between;
+            position: relative;
+            margin: 2rem 0;
+        }
+        
+        .progress-tracker::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: #e9ecef;
+            transform: translateY(-50%);
+            z-index: 1;
+        }
+        
+        .tracker-step {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: white;
+            border: 3px solid #e9ecef;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            z-index: 2;
+            transition: all 0.3s;
+        }
+        
+        .tracker-step.active {
+            border-color: var(--accent);
+            background: var(--accent);
+            color: white;
+        }
+        
+        .tracker-step.completed {
+            border-color: var(--success);
+            background: var(--success);
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-car"></i>
+                    <h1>Klensec <span>Auto</span> - Client Portal</h1>
+                </div>
+                <div class="auth-buttons">
+                    <span style="color: white; margin-right: 1rem;">
+                        <i class="fas fa-user"></i> 
+                        <strong id="clientName">Client</strong>
+                    </span>
+                    <button onclick="logout()" class="btn btn-login"><i class="fas fa-sign-out-alt"></i> Logout</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="dashboard-header">
+        <div class="container">
+            <h2><i class="fas fa-tachometer-alt"></i> Client Dashboard</h2>
+            <p>Manage your vehicles and services in one convenient place</p>
+        </div>
+    </section>
+
+    <section class="client-dashboard">
+        <div class="container">
+            <!-- Client Tabs -->
+            <div class="client-tabs">
+                <button class="client-tab active" onclick="switchClientTab('overview')">
+                    <i class="fas fa-home"></i> Overview
+                </button>
+                <button class="client-tab" onclick="switchClientTab('services')">
+                    <i class="fas fa-concierge-bell"></i> My Services
+                </button>
+                <button class="client-tab" onclick="switchClientTab('vehicles')">
+                    <i class="fas fa-car"></i> My Vehicles
+                </button>
+                <button class="client-tab" onclick="switchClientTab('book')">
+                    <i class="fas fa-calendar-plus"></i> Book Service
+                </button>
+                <button class="client-tab" onclick="switchClientTab('rewards')">
+                    <i class="fas fa-gift"></i> Rewards
+                </button>
+            </div>
+
+            <!-- Overview Tab -->
+            <div id="overview-tab" class="tab-content active">
+                <div class="dashboard-stats">
+                    <div class="stat-card">
+                        <h3>Active Services</h3>
+                        <div class="stat-number" id="activeServices">2</div>
+                        <p>Currently in progress</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Upcoming</h3>
+                        <div class="stat-number" id="upcomingAppointments">1</div>
+                        <p>Scheduled appointments</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Loyalty Points</h3>
+                        <div class="stat-number" id="loyaltyPoints">1,250</div>
+                        <p>Available rewards</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Total Spent</h3>
+                        <div class="stat-number">₵3,450</div>
+                        <p>This year</p>
+                    </div>
+                </div>
+
+                <div class="quick-actions">
+                    <div class="action-card">
+                        <i class="fas fa-calendar-plus" style="font-size: 2.5rem; color: var(--accent); margin-bottom: 1rem;"></i>
+                        <h3>Book Service</h3>
+                        <p>Schedule new maintenance or repair</p>
+                        <button class="btn btn-primary" style="margin-top: 1rem;" onclick="switchClientTab('book')">Book Now</button>
+                    </div>
+                    <div class="action-card">
+                        <i class="fas fa-car" style="font-size: 2.5rem; color: var(--accent); margin-bottom: 1rem;"></i>
+                        <h3>My Vehicles</h3>
+                        <p>Manage your vehicle portfolio</p>
+                        <button class="btn btn-primary" style="margin-top: 1rem;" onclick="switchClientTab('vehicles')">View Vehicles</button>
+                    </div>
+                    <div class="action-card">
+                        <i class="fas fa-history" style="font-size: 2.5rem; color: var(--accent); margin-bottom: 1rem;"></i>
+                        <h3>Service History</h3>
+                        <p>View past services and receipts</p>
+                        <button class="btn btn-primary" style="margin-top: 1rem;" onclick="switchClientTab('services')">View History</button>
+                    </div>
+                    <div class="action-card">
+                        <i class="fas fa-file-invoice" style="font-size: 2.5rem; color: var(--accent); margin-bottom: 1rem;"></i>
+                        <h3>Invoices</h3>
+                        <p>View and pay your invoices</p>
+                        <button class="btn btn-primary" style="margin-top: 1rem;" onclick="clientAction('View Invoices')">View Invoices</button>
+                    </div>
+                </div>
+
+                <!-- Active Service Progress -->
+                <div class="service-progress">
+                    <h3 style="color: var(--primary); margin-bottom: 1rem;">
+                        <i class="fas fa-tools"></i> Current Service Progress
+                    </h3>
+                    
+                    <div class="progress-tracker">
+                        <div class="tracker-step completed">
+                            <i class="fas fa-check"></i>
+                        </div>
+                        <div class="tracker-step completed">
+                            <i class="fas fa-check"></i>
+                        </div>
+                        <div class="tracker-step active">
+                            <i class="fas fa-cog"></i>
+                        </div>
+                        <div class="tracker-step">
+                            <i class="fas fa-check-double"></i>
+                        </div>
+                    </div>
+                    
+                    <div style="display: flex; justify-content: space-between; font-size: 0.9rem; color: var(--gray); margin-bottom: 2rem;">
+                        <span>Diagnosis</span>
+                        <span>Parts Ordered</span>
+                        <span>In Progress</span>
+                        <span>Ready</span>
+                    </div>
+                    
+                    <div style="text-align: center;">
+                        <p><strong>Brake Service - Range Rover Sport</strong></p>
+                        <p>Estimated completion: Today, 4:00 PM</p>
+                        <button class="btn btn-primary" onclick="clientAction('Track Service')">
+                            <i class="fas fa-map-marker-alt"></i> Track Service
+                        </button>
+                    </div>
+                </div>
+
+                <div class="service-timeline">
+                    <h3 style="color: var(--primary); margin-bottom: 1rem;">
+                        <i class="fas fa-history"></i> Recent Services
+                    </h3>
+                    <div class="timeline-item">
+                        <div style="flex: 1;">
+                            <strong>Oil Change Service</strong>
+                            <p>Range Rover Sport • Dec 15, 2023 • ₵250</p>
+                        </div>
+                        <span class="status-badge status-completed">Completed</span>
+                    </div>
+                    <div class="timeline-item">
+                        <div style="flex: 1;">
+                            <strong>Brake Inspection</strong>
+                            <p>BMW X5 • Scheduled: Dec 20, 2023 • ₵450</p>
+                        </div>
+                        <span class="status-badge status-pending">Scheduled</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- My Services Tab -->
+            <div id="services-tab" class="tab-content">
+                <div class="service-timeline">
+                    <h3 style="color: var(--primary); margin-bottom: 1rem;">
+                        <i class="fas fa-concierge-bell"></i> Service History
+                    </h3>
+                    
+                    <div class="timeline-item">
+                        <div style="flex: 1;">
+                            <strong>Full Vehicle Detail</strong>
+                            <p>Range Rover Sport • Nov 28, 2023 • ₵800</p>
+                            <small>Interior & exterior detailing with ceramic coating</small>
+                        </div>
+                        <span class="status-badge status-completed">Completed</span>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div style="flex: 1;">
+                            <strong>Tire Rotation & Balance</strong>
+                            <p>BMW X5 • Nov 15, 2023 • ₵180</p>
+                            <small>Four-wheel rotation and computer balance</small>
+                        </div>
+                        <span class="status-badge status-completed">Completed</span>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div style="flex: 1;">
+                            <strong>Engine Diagnostic</strong>
+                            <p>Range Rover Sport • Oct 20, 2023 • ₵350</p>
+                            <small>Complete engine computer diagnostics</small>
+                        </div>
+                        <span class="status-badge status-completed">Completed</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- My Vehicles Tab -->
+            <div id="vehicles-tab" class="tab-content">
+                <h3 style="color: var(--primary); margin-bottom: 1rem;">
+                    <i class="fas fa-car"></i> My Vehicles
+                </h3>
+                <div class="vehicle-grid">
+                    <div class="vehicle-card">
+                        <div style="display: flex; justify-content: between; align-items: center; margin-bottom: 1rem;">
+                            <h4 style="margin: 0; color: var(--primary);">Range Rover Sport</h4>
+                            <span class="status-badge status-active">Active</span>
+                        </div>
+                        <p><strong>2022 • GL 1234</strong></p>
+                        <p>VIN: SALWR2VF8NA123456</p>
+                        
+                        <div class="progress-bar" style="margin: 1rem 0;">
+                            <div class="progress-fill" style="width: 75%;"></div>
+                        </div>
+                        <p>Next service due in 1,200 km</p>
+                        
+                        <div style="display: flex; gap: 0.5rem; margin-top: 1rem;">
+                            <button class="btn btn-sm btn-primary" onclick="clientAction('Service History')">History</button>
+                            <button class="btn btn-sm btn-primary" onclick="clientAction('Vehicle Details')">Details</button>
+                            <button class="btn btn-sm btn-primary" onclick="switchClientTab('book')">Book Service</button>
+                        </div>
+                    </div>
+                    
+                    <div class="vehicle-card">
+                        <div style="display: flex; justify-content: between; align-items: center; margin-bottom: 1rem;">
+                            <h4 style="margin: 0; color: var(--primary);">BMW X5</h4>
+                            <span class="status-badge status-active">Active</span>
+                        </div>
+                        <p><strong>2020 • GL 5678</strong></p>
+                        <p>VIN: WBAKR0100L0N98765</p>
+                        
+                        <div class="progress-bar" style="margin: 1rem 0;">
+                            <div class="progress-fill" style="width: 45%;"></div>
+                        </div>
+                        <p>Next service due in 3,500 km</p>
+                        
+                        <div style="display: flex; gap: 0.5rem; margin-top: 1rem;">
+                            <button class="btn btn-sm btn-primary" onclick="clientAction('Service History')">History</button>
+                            <button class="btn btn-sm btn-primary" onclick="clientAction('Vehicle Details')">Details</button>
+                            <button class="btn btn-sm btn-primary" onclick="switchClientTab('book')">Book Service</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <button class="btn btn-primary" style="margin-top: 1rem;" onclick="clientAction('Add Vehicle')">
+                    <i class="fas fa-plus"></i> Add New Vehicle
+                </button>
+            </div>
+
+            <!-- Book Service Tab -->
+            <div id="book-tab" class="tab-content">
+                <div class="booking-wizard">
+                    <h3 style="color: var(--primary); margin-bottom: 1rem;">
+                        <i class="fas fa-calendar-plus"></i> Book New Service
+                    </h3>
+                    
+                    <div class="wizard-step active" id="step-1">
+                        <h4>Step 1: Select Vehicle</h4>
+                        <div class="service-option selected">
+                            <strong>Range Rover Sport (GL 1234)</strong>
+                            <p>2022 • Next service due in 1,200 km</p>
+                        </div>
+                        <div class="service-option">
+                            <strong>BMW X5 (GL 5678)</strong>
+                            <p>2020 • Next service due in 3,500 km</p>
+                        </div>
+                        <button class="btn btn-primary" onclick="nextStep(2)" style="margin-top: 1rem;">Next</button>
+                    </div>
+                    
+                    <div class="wizard-step" id="step-2">
+                        <h4>Step 2: Choose Service</h4>
+                        <div class="service-option">
+                            <strong>Oil Change & Filter</strong>
+                            <p>Complete oil change with premium synthetic oil • ₵250 • 1 hour</p>
+                        </div>
+                        <div class="service-option selected">
+                            <strong>Brake Service</strong>
+                            <p>Brake inspection, pad replacement, and fluid flush • ₵450 • 2 hours</p>
+                        </div>
+                        <div class="service-option">
+                            <strong>Engine Diagnostic</strong>
+                            <p>Complete computer diagnostics and system check • ₵350 • 1.5 hours</p>
+                        </div>
+                        <div style="display: flex; gap: 1rem; margin-top: 1rem;">
+                            <button class="btn btn-login" onclick="prevStep(1)">Back</button>
+                            <button class="btn btn-primary" onclick="nextStep(3)">Next</button>
+                        </div>
+                    </div>
+                    
+                    <div class="wizard-step" id="step-3">
+                        <h4>Step 3: Select Date & Time</h4>
+                        <div class="form-group">
+                            <label>Preferred Date</label>
+                            <input type="date" class="form-control" value="2023-12-20">
+                        </div>
+                        <div class="form-group">
+                            <label>Preferred Time</label>
+                            <select class="form-control">
+                                <option>9:00 AM</option>
+                                <option>10:00 AM</option>
+                                <option selected>11:00 AM</option>
+                                <option>2:00 PM</option>
+                                <option>3:00 PM</option>
+                            </select>
+                        </div>
+                        <div style="display: flex; gap: 1rem; margin-top: 1rem;">
+                            <button class="btn btn-login" onclick="prevStep(2)">Back</button>
+                            <button class="btn btn-primary" onclick="bookAppointment()">Book Appointment</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Rewards Tab -->
+            <div id="rewards-tab" class="tab-content">
+                <div class="loyalty-rewards">
+                    <div style="text-align: center; margin-bottom: 2rem;">
+                        <div class="stat-number" style="color: white; font-size: 3rem;">1,250</div>
+                        <p style="margin: 0; opacity: 0.9;">Loyalty Points</p>
+                    </div>
+                    
+                    <div class="reward-item">
+                        <div style="display: flex; justify-content: between; align-items: center;">
+                            <div>
+                                <strong>Free Oil Change</strong>
+                                <p style="margin: 0; opacity: 0.9;">500 points</p>
+                            </div>
+                            <button class="btn btn-primary" onclick="redeemReward(1)">Redeem</button>
+                        </div>
+                    </div>
+                    
+                    <div class="reward-item">
+                        <div style="display: flex; justify-content: between; align-items: center;">
+                            <div>
+                                <strong>20% Off Next Service</strong>
+                                <p style="margin: 0; opacity: 0.9;">300 points</p>
+                            </div>
+                            <button class="btn btn-primary" onclick="redeemReward(2)">Redeem</button>
+                        </div>
+                    </div>
+                    
+                    <div class="reward-item">
+                        <div style="display: flex; justify-content: between; align-items: center;">
+                            <div>
+                                <strong>Free Car Wash</strong>
+                                <p style="margin: 0; opacity: 0.9;">150 points</p>
+                            </div>
+                            <button class="btn btn-primary" onclick="redeemReward(3)">Redeem</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="service-timeline">
+                    <h3 style="color: var(--primary); margin-bottom: 1rem;">
+                        <i class="fas fa-gift"></i> Reward History
+                    </h3>
+                    <div class="timeline-item">
+                        <div style="flex: 1;">
+                            <strong>Free Air Freshener</strong>
+                            <p>Redeemed: Nov 15, 2023 • 50 points</p>
+                        </div>
+                        <span class="status-badge status-completed">Used</span>
+                    </div>
+                    <div class="timeline-item">
+                        <div style="flex: 1;">
+                            <strong>15% Off Detailing</strong>
+                            <p>Redeemed: Oct 20, 2023 • 200 points</p>
+                        </div>
+                        <span class="status-badge status-completed">Used</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Klensec Auto</h3>
+                    <p>Client Portal - Your automotive service hub</p>
+                </div>
+                <div class="footer-column">
+                    <h3>Support</h3>
+                    <ul>
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#">Contact Support</a></li>
+                        <li><a href="#">Service FAQs</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="../index.html">Main Website</a></li>
+                        <li><a href="../pages/services.html">Our Services</a></li>
+                        <li><a href="../pages/contact.html">Contact Us</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 Klensec Auto. Client Portal Access.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function logout() {
+            localStorage.removeItem('currentUser');
+            window.location.href = '../index.html';
+        }
+
+        function switchClientTab(tabName) {
+            // Hide all tabs
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Remove active class from all tabs
+            document.querySelectorAll('.client-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Show selected tab
+            document.getElementById(tabName + '-tab').classList.add('active');
+            
+            // Add active class to clicked tab
+            event.target.classList.add('active');
+        }
+
+        function nextStep(step) {
+            document.querySelectorAll('.wizard-step').forEach(step => {
+                step.classList.remove('active');
+            });
+            document.getElementById('step-' + step).classList.add('active');
+        }
+
+        function prevStep(step) {
+            document.querySelectorAll('.wizard-step').forEach(step => {
+                step.classList.remove('active');
+            });
+            document.getElementById('step-' + step).classList.add('active');
+        }
+
+        function bookAppointment() {
+            clientAction('Book Appointment');
+            // Show success message and reset wizard
+            setTimeout(() => {
+                document.querySelectorAll('.wizard-step').forEach(step => {
+                    step.classList.remove('active');
+                });
+                document.getElementById('step-1').classList.add('active');
+                switchClientTab('overview');
+            }, 2000);
+        }
+
+        function redeemReward(rewardId) {
+            clientAction('Redeem Reward #' + rewardId);
+        }
+
+        function clientAction(action) {
+            const app = new KlensecAutoApp();
+            app.showNotification(`Client Action: ${action}`, 'info');
+            
+            // Simulate action processing
+            setTimeout(() => {
+                app.showNotification(`${action} completed successfully`, 'success');
+            }, 2000);
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const user = JSON.parse(localStorage.getItem('currentUser'));
+            if (!user || user.role !== 'client') {
+                window.location.href = '../index.html';
+                return;
+            }
+
+            document.getElementById('clientName').textContent = user.name;
+            document.getElementById('loyaltyPoints').textContent = user.loyaltyPoints?.toLocaleString() || '0';
+            initializePortal('client');
+            
+            // Add click handlers for service options
+            document.querySelectorAll('.service-option').forEach(option => {
+                option.addEventListener('click', function() {
+                    document.querySelectorAll('.service-option').forEach(opt => {
+                        opt.classList.remove('selected');
+                    });
+                    this.classList.add('selected');
+                });
+            });
+        });
+
+        // Make KlensecAutoApp available globally
+        class KlensecAutoApp {
+            showNotification(message, type = 'info') {
+                const notification = document.createElement('div');
+                notification.className = `notification notification-${type}`;
+                notification.innerHTML = `
+                    <span>${message}</span>
+                    <button class="notification-close">&times;</button>
+                `;
+                
+                document.body.appendChild(notification);
+                
+                notification.querySelector('.notification-close').addEventListener('click', () => {
+                    notification.remove();
+                });
+                
+                setTimeout(() => {
+                    if (notification.parentNode) {
+                        notification.remove();
+                    }
+                }, 5000);
+            }
+        }
+
+        function initializePortal(role) {
+            console.log(`Initializing ${role} portal...`);
+        }
+    </script>
+</body>
+</html>

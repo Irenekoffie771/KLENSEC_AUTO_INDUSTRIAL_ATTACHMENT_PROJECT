@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - Klensec Auto</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../style.css">
+    <style>
+        .contact-hero {
+            background: linear-gradient(rgba(26, 58, 95, 0.85), rgba(26, 58, 95, 0.9));
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+        }
+        .contact-content {
+            padding: 4rem 0;
+        }
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+        }
+        .contact-info {
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        .contact-form {
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+        .form-group input, .form-group textarea, .form-group select {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+        .info-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+        .info-item i {
+            width: 40px;
+            height: 40px;
+            background: var(--accent);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 1rem;
+        }
+        .map-placeholder {
+            background: var(--light);
+            padding: 3rem;
+            border-radius: 8px;
+            text-align: center;
+            margin-top: 2rem;
+        }
+        @media (max-width: 768px) {
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-car"></i>
+                    <h1>Klensec <span>Auto</span></h1>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="../index.html"><i class="fas fa-home"></i> Home</a></li>
+                        <li><a href="about.html"><i class="fas fa-info-circle"></i> About</a></li>
+                        <li><a href="services.html"><i class="fas fa-concierge-bell"></i> Services</a></li>
+                        <li><a href="contact.html" class="active"><i class="fas fa-phone"></i> Contact</a></li>
+                    </ul>
+                </nav>
+                <div class="auth-buttons">
+                    <a href="../index.html" class="btn btn-login"><i class="fas fa-sign-in-alt"></i> Login</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="contact-hero">
+        <div class="container">
+            <h2>Contact Klensec Auto</h2>
+            <p>Get in touch with us for premium automotive services</p>
+        </div>
+    </section>
+
+    <section class="contact-content">
+        <div class="container">
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <h3 style="color: var(--primary); margin-bottom: 1.5rem;">Get In Touch</h3>
+                    <div class="info-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <h4>Our Location</h4>
+                            <p>123 Automotive Avenue<br>Accra, Ghana</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-phone"></i>
+                        <div>
+                            <h4>Phone Numbers</h4>
+                            <p>+233 123 456 789<br>+233 987 654 321</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <h4>Email Address</h4>
+                            <p>info@klensecauto.com<br>support@klensecauto.com</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-clock"></i>
+                        <div>
+                            <h4>Business Hours</h4>
+                            <p>Monday - Friday: 7:00 AM - 9:00 PM<br>
+                               Saturday: 8:00 AM - 6:00 PM<br>
+                               Sunday: 9:00 AM - 4:00 PM</p>
+                        </div>
+                    </div>
+                    <div style="margin-top: 2rem;">
+                        <h4 style="color: var(--primary); margin-bottom: 1rem;">Emergency Services</h4>
+                        <p>For after-hours emergencies, call our 24/7 hotline:</p>
+                        <p style="color: var(--accent); font-weight: bold; font-size: 1.1rem;">+233 555 123 456</p>
+                    </div>
+                </div>
+
+                <div class="contact-form">
+                    <h3 style="color: var(--primary); margin-bottom: 1.5rem;">Send Us a Message</h3>
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label for="name">Full Name *</label>
+                            <input type="text" id="name" placeholder="Enter your full name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email Address *</label>
+                            <input type="email" id="email" placeholder="Enter your email address" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone Number</label>
+                            <input type="tel" id="phone" placeholder="+233 XXX XXX XXX">
+                        </div>
+                        <div class="form-group">
+                            <label for="vehicle">Vehicle Type</label>
+                            <select id="vehicle">
+                                <option value="">Select your vehicle</option>
+                                <option value="sedan">Sedan</option>
+                                <option value="suv">SUV</option>
+                                <option value="luxury">Luxury Vehicle</option>
+                                <option value="performance">Performance Vehicle</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="service">Service Interested In *</label>
+                            <select id="service" required>
+                                <option value="">Select a service</option>
+                                <option value="maintenance">Maintenance</option>
+                                <option value="repair">Repair</option>
+                                <option value="detailing">Detailing</option>
+                                <option value="performance">Performance Upgrade</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Message *</label>
+                            <textarea id="message" rows="5" placeholder="Tell us about your automotive needs..." required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section style="padding: 3rem 0; background: var(--light);">
+        <div class="container">
+            <h2 style="text-align: center; margin-bottom: 2rem; color: var(--primary);">Find Us Here</h2>
+            <div class="map-placeholder">
+                <i class="fas fa-map-marked-alt" style="font-size: 3rem; color: var(--accent); margin-bottom: 1rem;"></i>
+                <h3 style="color: var(--primary);">Our Service Center Location</h3>
+                <p style="margin-bottom: 1rem;">123 Automotive Avenue, Accra, Ghana</p>
+                <p style="color: var(--gray); font-style: italic;">
+                    Interactive map integration available - Google Maps can be embedded here
+                </p>
+                <button class="btn btn-primary" style="margin-top: 1rem;">
+                    <i class="fas fa-directions"></i> Get Directions
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Klensec Auto</h3>
+                    <p>Premium automotive services powered by Klensec Technology (USA) and operated by Klensec Consult in Ghana.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="../index.html">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Our Portals</h3>
+                    <ul>
+                        <li><a href="../portals/general-portal.html">General Access</a></li>
+                        <li><a href="../index.html">Client Portal</a></li>
+                        <li><a href="../index.html">Employee Portal</a></li>
+                        <li><a href="../index.html">Admin Portal</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 Klensec Auto. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Enhanced Contact Form Validation
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Get form values
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            const service = document.getElementById('service').value;
+            const message = document.getElementById('message').value.trim();
+            const submitButton = this.querySelector('button[type="submit"]');
+            
+            // Clear previous errors
+            clearAllErrors();
+            
+            let isValid = true;
+            
+            // Validate Name
+            if (!name) {
+                showError('name', 'Full name is required');
+                isValid = false;
+            } else if (name.length < 2) {
+                showError('name', 'Name must be at least 2 characters long');
+                isValid = false;
+            } else if (!/^[a-zA-Z\s]+$/.test(name)) {
+                showError('name', 'Name can only contain letters and spaces');
+                isValid = false;
+            }
+            
+            // Validate Email
+            if (!email) {
+                showError('email', 'Email address is required');
+                isValid = false;
+            } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                showError('email', 'Please enter a valid email address');
+                isValid = false;
+            }
+            
+            // Validate Phone (optional but if provided, validate)
+            if (phone && !/^(\+233|0)[0-9]{9}$/.test(phone.replace(/\s/g, ''))) {
+                showError('phone', 'Please enter a valid Ghanaian phone number (e.g., +233XXXXXXXXX or 0XXXXXXXXX)');
+                isValid = false;
+            }
+            
+            // Validate Service
+            if (!service) {
+                showError('service', 'Please select a service');
+                isValid = false;
+            }
+            
+            // Validate Message
+            if (!message) {
+                showError('message', 'Message is required');
+                isValid = false;
+            } else if (message.length < 10) {
+                showError('message', 'Message must be at least 10 characters long');
+                isValid = false;
+            } else if (message.length > 1000) {
+                showError('message', 'Message must be less than 1000 characters');
+                isValid = false;
+            }
+            
+            if (!isValid) return;
+            
+            // Show loading state
+            submitButton.classList.add('loading');
+            
+            // Show success message after delay
+            setTimeout(() => {
+                submitButton.classList.remove('loading');
+                showNotification('Thank you for your message! We will get back to you within 24 hours.', 'success');
+                
+                // Reset form
+                setTimeout(() => {
+                    this.reset();
+                    clearAllErrors();
+                }, 2000);
+            }, 2000);
+        });
+        
+        // Real-time validation
+        document.getElementById('name').addEventListener('input', function() {
+            const value = this.value.trim();
+            if (value && value.length >= 2 && /^[a-zA-Z\s]+$/.test(value)) {
+                clearError('name');
+                this.style.borderColor = '#2a9d8f';
+            } else {
+                this.style.borderColor = '#ddd';
+            }
+        });
+        
+        document.getElementById('email').addEventListener('input', function() {
+            const value = this.value.trim();
+            if (value && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) {
+                clearError('email');
+                this.style.borderColor = '#2a9d8f';
+            } else {
+                this.style.borderColor = '#ddd';
+            }
+        });
+        
+        document.getElementById('phone').addEventListener('input', function() {
+            const value = this.value.trim();
+            if (!value) {
+                clearError('phone');
+                this.style.borderColor = '#ddd';
+            } else if (/^(\+233|0)[0-9]{9}$/.test(value.replace(/\s/g, ''))) {
+                clearError('phone');
+                this.style.borderColor = '#2a9d8f';
+            } else {
+                this.style.borderColor = '#ddd';
+            }
+        });
+        
+        document.getElementById('message').addEventListener('input', function() {
+            const value = this.value.trim();
+            if (value && value.length >= 10 && value.length <= 1000) {
+                clearError('message');
+                this.style.borderColor = '#2a9d8f';
+            } else {
+                this.style.borderColor = '#ddd';
+            }
+        });
+        
+        // Utility functions
+        function showError(fieldId, message) {
+            const field = document.getElementById(fieldId);
+            const formGroup = field.closest('.form-group');
+            let errorElement = formGroup.querySelector('.error-message');
+            
+            if (!errorElement) {
+                errorElement = document.createElement('div');
+                errorElement.className = 'error-message';
+                formGroup.appendChild(errorElement);
+            }
+            
+            errorElement.textContent = message;
+            field.style.borderColor = '#e63946';
+        }
+        
+        function clearError(fieldId) {
+            const field = document.getElementById(fieldId);
+            const formGroup = field.closest('.form-group');
+            const errorElement = formGroup.querySelector('.error-message');
+            if (errorElement) {
+                errorElement.remove();
+            }
+            field.style.borderColor = '#ddd';
+        }
+        
+        function clearAllErrors() {
+            document.querySelectorAll('.error-message').forEach(error => error.remove());
+            document.querySelectorAll('.form-group input, .form-group select, .form-group textarea').forEach(field => {
+                field.style.borderColor = '#ddd';
+            });
+        }
+        
+        function showNotification(message, type = 'info') {
+            const notification = document.createElement('div');
+            notification.className = `notification notification-${type}`;
+            notification.innerHTML = `
+                <span>${message}</span>
+                <button class="notification-close">&times;</button>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.remove();
+            }, 5000);
+            
+            notification.querySelector('.notification-close').addEventListener('click', () => {
+                notification.remove();
+            });
+        }
+
+        // Enhanced button functionality for contact page
+        document.addEventListener('DOMContentLoaded', function() {
+            // Get Directions button
+            document.querySelector('.btn-primary .fa-directions').closest('.btn').addEventListener('click', function(e) {
+                e.preventDefault();
+                this.classList.add('loading');
+                
+                setTimeout(() => {
+                    this.classList.remove('loading');
+                    showNotification('Opening directions in maps application...', 'info');
+                }, 1500);
+            });
+            
+            // Social media buttons
+            document.querySelectorAll('.social-icons a').forEach(button => {
+                button.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const platform = this.querySelector('i').className.split(' ')[1].split('-')[1];
+                    showNotification(`Redirecting to our ${platform} page...`, 'info');
+                });
+            });
+        });
+    </script>
+</body>
+</html>

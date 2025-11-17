@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Services - Klensec Auto</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../style.css">
+    <style>
+        .services-hero {
+            background: linear-gradient(rgba(26, 58, 95, 0.85), rgba(26, 58, 95, 0.9));
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+        }
+        .services-detail {
+            padding: 4rem 0;
+        }
+        .service-category {
+            margin-bottom: 3rem;
+        }
+        .service-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+        .service-item {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border-left: 4px solid var(--accent);
+            transition: transform 0.3s;
+        }
+        .service-item:hover {
+            transform: translateY(-5px);
+        }
+        .price-tag {
+            color: var(--accent);
+            font-weight: bold;
+            font-size: 1.1rem;
+            margin: 1rem 0;
+        }
+        .service-features {
+            list-style: none;
+            padding: 0;
+            margin: 1rem 0;
+        }
+        .service-features li {
+            padding: 0.25rem 0;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .service-features li:before {
+            content: '✓';
+            color: var(--accent);
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-car"></i>
+                    <h1>Klensec <span>Auto</span></h1>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="../index.html"><i class="fas fa-home"></i> Home</a></li>
+                        <li><a href="about.html"><i class="fas fa-info-circle"></i> About</a></li>
+                        <li><a href="services.html" class="active"><i class="fas fa-concierge-bell"></i> Services</a></li>
+                        <li><a href="contact.html"><i class="fas fa-phone"></i> Contact</a></li>
+                    </ul>
+                </nav>
+                <div class="auth-buttons">
+                    <a href="../index.html" class="btn btn-login"><i class="fas fa-sign-in-alt"></i> Login</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="services-hero">
+        <div class="container">
+            <h2>Our Premium Services</h2>
+            <p>Comprehensive automotive care for luxury and high-performance vehicles</p>
+        </div>
+    </section>
+
+    <section class="services-detail">
+        <div class="container">
+            <div class="service-category">
+                <h2><i class="fas fa-tools"></i> Maintenance Services</h2>
+                <p>Keep your vehicle running smoothly with our comprehensive maintenance packages</p>
+                <div class="service-list">
+                    <div class="service-item">
+                        <h3>Oil Change & Filter Replacement</h3>
+                        <p>Complete oil change with premium synthetic oil and filter replacement to ensure optimal engine performance.</p>
+                        <ul class="service-features">
+                            <li>Premium synthetic oil</li>
+                            <li>Oil filter replacement</li>
+                            <li>Fluid level inspection</li>
+                            <li>30-point safety check</li>
+                        </ul>
+                        <p class="price-tag">Starting from ₵250</p>
+                        <button class="btn btn-primary">Book This Service</button>
+                    </div>
+                    <div class="service-item">
+                        <h3>Brake System Service</h3>
+                        <p>Comprehensive brake inspection, pad replacement, and fluid flush for maximum safety and performance.</p>
+                        <ul class="service-features">
+                            <li>Brake pad replacement</li>
+                            <li>Rotor inspection</li>
+                            <li>Brake fluid flush</li>
+                            <li>Caliber service</li>
+                        </ul>
+                        <p class="price-tag">Starting from ₵450</p>
+                        <button class="btn btn-primary">Book This Service</button>
+                    </div>
+                    <div class="service-item">
+                        <h3>Tire Services</h3>
+                        <p>Professional tire rotation, balancing, alignment, and premium tire installation services.</p>
+                        <ul class="service-features">
+                            <li>Tire rotation & balancing</li>
+                            <li>Wheel alignment</li>
+                            <li>Tire pressure monitoring</li>
+                            <li>Premium tire installation</li>
+                        </ul>
+                        <p class="price-tag">Starting from ₵180</p>
+                        <button class="btn btn-primary">Book This Service</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="service-category">
+                <h2><i class="fas fa-wrench"></i> Repair Services</h2>
+                <p>Expert repairs using genuine parts and advanced diagnostic equipment</p>
+                <div class="service-list">
+                    <div class="service-item">
+                        <h3>Engine Diagnostics & Repair</h3>
+                        <p>Advanced computer diagnostics and comprehensive engine repairs using state-of-the-art equipment.</p>
+                        <ul class="service-features">
+                            <li>Computer diagnostics</li>
+                            <li>Engine tuning</li>
+                            <li>Component replacement</li>
+                            <li>Performance optimization</li>
+                        </ul>
+                        <p class="price-tag">Starting from ₵350</p>
+                        <button class="btn btn-primary">Book This Service</button>
+                    </div>
+                    <div class="service-item">
+                        <h3>Transmission Services</h3>
+                        <p>Professional automatic and manual transmission repair, maintenance, and fluid services.</p>
+                        <ul class="service-features">
+                            <li>Transmission fluid change</li>
+                            <li>Clutch replacement</li>
+                            <li>Gearbox repair</li>
+                            <li>Diagnostic scanning</li>
+                        </ul>
+                        <p class="price-tag">Starting from ₵600</p>
+                        <button class="btn btn-primary">Book This Service</button>
+                    </div>
+                    <div class="service-item">
+                        <h3>Electrical System Repair</h3>
+                        <p>Diagnosis and repair of complex electrical systems, wiring, and electronic components.</p>
+                        <ul class="service-features">
+                            <li>Battery replacement</li>
+                            <li>Alternator repair</li>
+                            <li>Wiring diagnostics</li>
+                            <li>ECU programming</li>
+                        </ul>
+                        <p class="price-tag">Starting from ₵280</p>
+                        <button class="btn btn-primary">Book This Service</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="service-category">
+                <h2><i class="fas fa-star"></i> Premium Services</h2>
+                <p>Exclusive services for luxury vehicle owners who demand the best</p>
+                <div class="service-list">
+                    <div class="service-item">
+                        <h3>Luxury Detailing</h3>
+                        <p>Premium interior and exterior detailing package for luxury vehicles, using professional-grade products.</p>
+                        <ul class="service-features">
+                            <li>Paint correction</li>
+                            <li>Ceramic coating</li>
+                            <li>Leather conditioning</li>
+                            <li>Engine bay cleaning</li>
+                        </ul>
+                        <p class="price-tag">Starting from ₵800</p>
+                        <button class="btn btn-primary">Book This Service</button>
+                    </div>
+                    <div class="service-item">
+                        <h3>Performance Upgrades</h3>
+                        <p>Custom performance enhancements and tuning to unlock your vehicle's full potential.</p>
+                        <ul class="service-features">
+                            <li>ECU remapping</li>
+                            <li>Exhaust systems</li>
+                            <li>Suspension upgrades</li>
+                            <li>Performance testing</li>
+                        </ul>
+                        <p class="price-tag">Starting from ₵1,200</p>
+                        <button class="btn btn-primary">Book This Service</button>
+                    </div>
+                    <div class="service-item">
+                        <h3>24/7 Roadside Assistance</h3>
+                        <p>Round-the-clock emergency services, towing, and support whenever you need it.</p>
+                        <ul class="service-features">
+                            <li>24/7 availability</li>
+                            <li>Emergency towing</li>
+                            <li>Lockout service</li>
+                            <li>Jump starts</li>
+                        </ul>
+                        <p class="price-tag">Annual subscription: ₵1,500</p>
+                        <button class="btn btn-primary">Subscribe Now</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta" style="background: var(--light); padding: 4rem 0; text-align: center;">
+        <div class="container">
+            <h2 style="color: var(--primary);">Not Sure What Service You Need?</h2>
+            <p style="margin-bottom: 2rem;">Our expert technicians can diagnose your vehicle and recommend the perfect service package</p>
+            <a href="contact.html" class="btn btn-primary">Get Professional Advice</a>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Klensec Auto</h3>
+                    <p>Premium automotive services powered by Klensec Technology (USA) and operated by Klensec Consult in Ghana.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="../index.html">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Our Portals</h3>
+                    <ul>
+                        <li><a href="../portals/general-portal.html">General Access</a></li>
+                        <li><a href="../index.html">Client Portal</a></li>
+                        <li><a href="../index.html">Employee Portal</a></li>
+                        <li><a href="../index.html">Admin Portal</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 Klensec Auto. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Enhanced button functionality for services page
+        document.addEventListener('DOMContentLoaded', function() {
+            // All buttons will now show notifications and have loading states
+            document.querySelectorAll('button, .btn, a.btn').forEach(button => {
+                button.addEventListener('click', function(e) {
+                    if (this.getAttribute('href') === 'contact.html' || this.type === 'button') {
+                        if (this.getAttribute('href') !== 'contact.html') {
+                            e.preventDefault();
+                        }
+                        
+                        const buttonText = this.textContent.trim() || 'Action';
+                        const serviceName = this.closest('.service-item') ? this.closest('.service-item').querySelector('h3').textContent : 'Service';
+                        
+                        // Show loading state
+                        this.classList.add('loading');
+                        
+                        // Show notification
+                        showNotification(`Booking: ${serviceName}`, 'info');
+                        
+                        // Simulate action completion
+                        setTimeout(() => {
+                            this.classList.remove('loading');
+                            showNotification(`Successfully booked: ${serviceName}`, 'success');
+                        }, 1500);
+                    }
+                });
+            });
+        });
+
+        function showNotification(message, type = 'info') {
+            const notification = document.createElement('div');
+            notification.className = `notification notification-${type}`;
+            notification.innerHTML = `
+                <span>${message}</span>
+                <button class="notification-close">&times;</button>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.remove();
+            }, 3000);
+            
+            notification.querySelector('.notification-close').addEventListener('click', () => {
+                notification.remove();
+            });
+        }
+    </script>
+</body>
+</html>

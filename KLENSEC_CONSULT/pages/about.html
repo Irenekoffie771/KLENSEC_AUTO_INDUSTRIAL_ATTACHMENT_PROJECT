@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - Klensec Auto</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../style.css">
+    <style>
+        .about-hero {
+            background: linear-gradient(rgba(26, 58, 95, 0.85), rgba(26, 58, 95, 0.9));
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+        }
+        .mission-vision {
+            padding: 4rem 0;
+            background: var(--light);
+        }
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        .value-card {
+            text-align: center;
+            padding: 2rem;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+        .value-card:hover {
+            transform: translateY(-5px);
+        }
+        .team-section {
+            padding: 4rem 0;
+        }
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        .team-card {
+            text-align: center;
+            padding: 2rem;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        .team-image {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            margin: 0 auto 1rem;
+            background: var(--accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2rem;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-car"></i>
+                    <h1>Klensec <span>Auto</span></h1>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="../index.html"><i class="fas fa-home"></i> Home</a></li>
+                        <li><a href="about.html" class="active"><i class="fas fa-info-circle"></i> About</a></li>
+                        <li><a href="services.html"><i class="fas fa-concierge-bell"></i> Services</a></li>
+                        <li><a href="contact.html"><i class="fas fa-phone"></i> Contact</a></li>
+                    </ul>
+                </nav>
+                <div class="auth-buttons">
+                    <a href="../index.html" class="btn btn-login"><i class="fas fa-sign-in-alt"></i> Login</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="about-hero">
+        <div class="container">
+            <h2>About Klensec Auto</h2>
+            <p>Excellence in Automotive Care Since 2018</p>
+        </div>
+    </section>
+
+    <section class="about">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text">
+                    <h2>Our Story</h2>
+                    <p>Klensec Auto is part of the Klensec Technology ecosystem, operating as a subsidiary of Klensec Consult in Ghana. We specialize in premium automotive services, leveraging cutting-edge technology to deliver exceptional customer experiences.</p>
+                    <p>Founded in 2018, we have grown to become one of Ghana's most trusted automotive service providers, with a focus on luxury and high-performance vehicles.</p>
+                    <button class="btn btn-primary" style="margin-top: 1rem;">Learn More About Our History</button>
+                </div>
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1621135802920-133df287f89c?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Range Rover at Klensec Auto Service">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="mission-vision">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text">
+                    <h2>Our Mission</h2>
+                    <p>To provide unparalleled automotive services through innovation, expertise, and customer-centric solutions that exceed expectations and build lifelong relationships.</p>
+                    
+                    <h2 style="margin-top: 2rem;">Our Vision</h2>
+                    <p>To be Africa's leading automotive service provider, setting new standards in quality, technology, and customer satisfaction.</p>
+                </div>
+                <div class="about-text">
+                    <h2>Our Values</h2>
+                    <div class="values-grid">
+                        <div class="value-card">
+                            <i class="fas fa-gem" style="font-size: 2rem; color: var(--accent); margin-bottom: 1rem;"></i>
+                            <h3>Quality</h3>
+                            <p>Uncompromising standards in every service we provide</p>
+                        </div>
+                        <div class="value-card">
+                            <i class="fas fa-lightbulb" style="font-size: 2rem; color: var(--accent); margin-bottom: 1rem;"></i>
+                            <h3>Innovation</h3>
+                            <p>Embracing technology to deliver superior solutions</p>
+                        </div>
+                        <div class="value-card">
+                            <i class="fas fa-handshake" style="font-size: 2rem; color: var(--accent); margin-bottom: 1rem;"></i>
+                            <h3>Integrity</h3>
+                            <p>Honest, transparent, and ethical in all our dealings</p>
+                        </div>
+                        <div class="value-card">
+                            <i class="fas fa-users" style="font-size: 2rem; color: var(--accent); margin-bottom: 1rem;"></i>
+                            <h3>Customer Focus</h3>
+                            <p>Putting our clients' needs at the center of everything</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="team-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Leadership Team</h2>
+                <p>Meet the experts behind Klensec Auto's success</p>
+            </div>
+            <div class="team-grid">
+                <div class="team-card">
+                    <div class="team-image">
+                        <i class="fas fa-user-tie"></i>
+                    </div>
+                    <h3>Kwame Mensah</h3>
+                    <p style="color: var(--accent); font-weight: bold;">CEO & Founder</p>
+                    <p>20+ years in automotive industry</p>
+                    <button class="btn btn-portal" style="margin-top: 1rem;">View Profile</button>
+                </div>
+                <div class="team-card">
+                    <div class="team-image">
+                        <i class="fas fa-user-cog"></i>
+                    </div>
+                    <h3>Ama Serwaa</h3>
+                    <p style="color: var(--accent); font-weight: bold;">Technical Director</p>
+                    <p>Master Technician & Engineer</p>
+                    <button class="btn btn-portal" style="margin-top: 1rem;">View Profile</button>
+                </div>
+                <div class="team-card">
+                    <div class="team-image">
+                        <i class="fas fa-user-md"></i>
+                    </div>
+                    <h3>Kofi Anan</h3>
+                    <p style="color: var(--accent); font-weight: bold;">Service Manager</p>
+                    <p>Customer Service Excellence</p>
+                    <button class="btn btn-portal" style="margin-top: 1rem;">View Profile</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section style="background: var(--primary); color: white; padding: 4rem 0; text-align: center;">
+        <div class="container">
+            <h2>Ready to Experience Premium Automotive Care?</h2>
+            <p style="margin-bottom: 2rem;">Join thousands of satisfied customers who trust Klensec Auto</p>
+            <a href="contact.html" class="btn btn-primary" style="background: var(--accent);">Get Started Today</a>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Klensec Auto</h3>
+                    <p>Premium automotive services powered by Klensec Technology (USA) and operated by Klensec Consult in Ghana.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="../index.html">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Our Portals</h3>
+                    <ul>
+                        <li><a href="../portals/general-portal.html">General Access</a></li>
+                        <li><a href="../index.html">Client Portal</a></li>
+                        <li><a href="../index.html">Employee Portal</a></li>
+                        <li><a href="../index.html">Admin Portal</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 Klensec Auto. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Enhanced button functionality for about page
+        document.addEventListener('DOMContentLoaded', function() {
+            // All buttons will now show notifications and have loading states
+            document.querySelectorAll('button, .btn, a.btn').forEach(button => {
+                button.addEventListener('click', function(e) {
+                    if (this.getAttribute('href') === 'contact.html' || this.type === 'button') {
+                        if (this.getAttribute('href') !== 'contact.html') {
+                            e.preventDefault();
+                        }
+                        
+                        const buttonText = this.textContent.trim() || 'Action';
+                        
+                        // Show loading state
+                        this.classList.add('loading');
+                        
+                        // Show notification
+                        showNotification(`Processing: ${buttonText}`, 'info');
+                        
+                        // Simulate action completion
+                        setTimeout(() => {
+                            this.classList.remove('loading');
+                            showNotification(`Completed: ${buttonText}`, 'success');
+                        }, 1500);
+                    }
+                });
+            });
+        });
+
+        function showNotification(message, type = 'info') {
+            const notification = document.createElement('div');
+            notification.className = `notification notification-${type}`;
+            notification.innerHTML = `
+                <span>${message}</span>
+                <button class="notification-close">&times;</button>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.remove();
+            }, 3000);
+            
+            notification.querySelector('.notification-close').addEventListener('click', () => {
+                notification.remove();
+            });
+        }
+    </script>
+</body>
+</html>

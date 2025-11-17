@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Portal - Klensec Auto</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../style.css">
+    <style>
+        .employee-dashboard { padding: 2rem 0; }
+        .task-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 2rem; }
+        .task-list { background: white; padding: 1.5rem; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+        .task-item { 
+            padding: 1.5rem; 
+            border-bottom: 1px solid #eee; 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center;
+            transition: all 0.3s;
+            border-left: 4px solid transparent;
+        }
+        .task-item:hover { 
+            background: #f8f9fa; 
+            border-left-color: var(--accent);
+            transform: translateX(5px);
+        }
+        .task-item.high-priority { border-left-color: var(--error); }
+        .task-item.medium-priority { border-left-color: var(--warning); }
+        .task-item.low-priority { border-left-color: var(--success); }
+        
+        .performance-card { 
+            background: white; 
+            padding: 1.5rem; 
+            border-radius: 10px; 
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1); 
+        }
+        
+        .schedule-calendar { 
+            background: white; 
+            padding: 1.5rem; 
+            border-radius: 10px; 
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1); 
+            margin-top: 2rem; 
+        }
+        
+        .time-slot {
+            padding: 1rem;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .time-slot:last-child {
+            border-bottom: none;
+        }
+        
+        .employee-tabs {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 0.5rem;
+        }
+        
+        .employee-tab {
+            padding: 0.75rem 1.5rem;
+            background: none;
+            border: none;
+            border-radius: 6px 6px 0 0;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+        
+        .employee-tab.active {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .service-details {
+            background: var(--light);
+            padding: 1rem;
+            border-radius: 8px;
+            margin-top: 1rem;
+            display: none;
+        }
+        
+        .service-details.active {
+            display: block;
+            animation: slideDown 0.3s ease;
+        }
+        
+        @keyframes slideDown {
+            from { opacity: 0; max-height: 0; }
+            to { opacity: 1; max-height: 200px; }
+        }
+        
+        .progress-steps {
+            display: flex;
+            justify-content: space-between;
+            margin: 1rem 0;
+            position: relative;
+        }
+        
+        .progress-steps::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: #ddd;
+            transform: translateY(-50%);
+            z-index: 1;
+        }
+        
+        .progress-step {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: white;
+            border: 2px solid #ddd;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            z-index: 2;
+            transition: all 0.3s;
+        }
+        
+        .progress-step.active {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: white;
+        }
+        
+        .progress-step.completed {
+            background: var(--success);
+            border-color: var(--success);
+            color: white;
+        }
+        
+        .inventory-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.75rem;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .inventory-item:last-child {
+            border-bottom: none;
+        }
+        
+        .stock-level {
+            width: 60px;
+            height: 6px;
+            background: #e9ecef;
+            border-radius: 3px;
+            overflow: hidden;
+        }
+        
+        .stock-fill {
+            height: 100%;
+            background: var(--accent);
+            transition: width 0.3s ease;
+        }
+        
+        .achievement-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--light);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            margin: 0.25rem;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-car"></i>
+                    <h1>Klensec <span>Auto</span> - Employee Portal</h1>
+                </div>
+                <div class="auth-buttons">
+                    <span style="color: white; margin-right: 1rem;">
+                        <i class="fas fa-user-tie"></i> 
+                        <strong id="employeeName">Employee</strong>
+                    </span>
+                    <button onclick="logout()" class="btn btn-login"><i class="fas fa-sign-out-alt"></i> Logout</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="dashboard-header">
+        <div class="container">
+            <h2><i class="fas fa-tachometer-alt"></i> Employee Dashboard</h2>
+            <p>Manage your work schedule and service tasks efficiently</p>
+        </div>
+    </section>
+
+    <section class="employee-dashboard">
+        <div class="container">
+            <!-- Employee Tabs -->
+            <div class="employee-tabs">
+                <button class="employee-tab active" onclick="switchEmployeeTab('tasks')">
+                    <i class="fas fa-tasks"></i> My Tasks
+                </button>
+                <button class="employee-tab" onclick="switchEmployeeTab('schedule')">
+                    <i class="fas fa-calendar-alt"></i> Schedule
+                </button>
+                <button class="employee-tab" onclick="switchEmployeeTab('performance')">
+                    <i class="fas fa-chart-line"></i> Performance
+                </button>
+                <button class="employee-tab" onclick="switchEmployeeTab('resources')">
+                    <i class="fas fa-tools"></i> Resources
+                </button>
+            </div>
+
+            <!-- Tasks Tab -->
+            <div id="tasks-tab" class="tab-content active">
+                <div class="task-grid">
+                    <div class="task-list">
+                        <div style="display: flex; justify-content: between; align-items: center; margin-bottom: 1rem;">
+                            <h3 style="color: var(--primary); margin: 0;">
+                                <i class="fas fa-clipboard-list"></i> Today's Tasks
+                            </h3>
+                            <span style="color: var(--gray);">4 tasks assigned</span>
+                        </div>
+                        
+                        <div class="task-item high-priority">
+                            <div style="flex: 1;">
+                                <strong>Service #001 - Emergency Brake Repair</strong>
+                                <p>Range Rover Sport • John Client • 10:00 AM</p>
+                                <small style="color: var(--error);"><i class="fas fa-exclamation-circle"></i> High Priority</small>
+                            </div>
+                            <div class="action-buttons">
+                                <button class="btn btn-sm btn-success" onclick="startService(1)">Start</button>
+                                <button class="btn btn-sm btn-primary" onclick="toggleDetails(1)">Details</button>
+                            </div>
+                        </div>
+                        
+                        <div class="service-details" id="details-1">
+                            <h4>Service Details</h4>
+                            <p><strong>Vehicle:</strong> Range Rover Sport 2022</p>
+                            <p><strong>Issue:</strong> Brake pads worn, rotor damage</p>
+                            <p><strong>Estimated Time:</strong> 2 hours</p>
+                            <p><strong>Parts Needed:</strong> Brake pads, rotors, fluid</p>
+                            
+                            <div class="progress-steps">
+                                <div class="progress-step completed">1</div>
+                                <div class="progress-step active">2</div>
+                                <div class="progress-step">3</div>
+                                <div class="progress-step">4</div>
+                            </div>
+                            
+                            <div style="display: flex; justify-content: space-between; font-size: 0.9rem; color: var(--gray);">
+                                <span>Diagnosis</span>
+                                <span>In Progress</span>
+                                <span>Parts</span>
+                                <span>Complete</span>
+                            </div>
+                        </div>
+
+                        <div class="task-item medium-priority">
+                            <div style="flex: 1;">
+                                <strong>Service #002 - Oil Change & Inspection</strong>
+                                <p>BMW X5 • Sarah Wilson • 11:30 AM</p>
+                                <small style="color: var(--warning);"><i class="fas fa-clock"></i> Medium Priority</small>
+                            </div>
+                            <div class="action-buttons">
+                                <button class="btn btn-sm btn-warning" onclick="prepareService(2)">Prepare</button>
+                                <button class="btn btn-sm btn-primary" onclick="toggleDetails(2)">Details</button>
+                            </div>
+                        </div>
+
+                        <div class="task-item low-priority">
+                            <div style="flex: 1;">
+                                <strong>Service #003 - Tire Rotation</strong>
+                                <p>Mercedes C300 • Mike Johnson • 2:00 PM</p>
+                                <small style="color: var(--success);"><i class="fas fa-check-circle"></i> Low Priority</small>
+                            </div>
+                            <div class="action-buttons">
+                                <button class="btn btn-sm btn-warning" onclick="prepareService(3)">Prepare</button>
+                                <button class="btn btn-sm btn-primary" onclick="toggleDetails(3)">Details</button>
+                            </div>
+                        </div>
+
+                        <div class="task-item completed">
+                            <div style="flex: 1;">
+                                <strong>Service #004 - Battery Replacement</strong>
+                                <p>Audi A4 • David Brown • 9:00 AM</p>
+                                <small style="color: var(--success);"><i class="fas fa-check-circle"></i> Completed</small>
+                            </div>
+                            <div class="action-buttons">
+                                <button class="btn btn-sm btn-success" disabled>Completed</button>
+                                <button class="btn btn-sm btn-primary" onclick="viewReport(4)">Report</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="performance-card">
+                        <h3 style="color: var(--primary); margin-bottom: 1rem;">
+                            <i class="fas fa-chart-line"></i> Today's Performance
+                        </h3>
+                        
+                        <div style="text-align: center; margin-bottom: 1.5rem;">
+                            <div class="stat-number" style="color: var(--accent); font-size: 3rem;">4.8</div>
+                            <p style="color: var(--gray); margin: 0;">Customer Rating</p>
+                        </div>
+                        
+                        <div style="margin-bottom: 1.5rem;">
+                            <div style="display: flex; justify-content: between; margin-bottom: 0.5rem;">
+                                <span>Efficiency</span>
+                                <span>92%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 92%;"></div>
+                            </div>
+                        </div>
+                        
+                        <div style="margin-bottom: 1.5rem;">
+                            <div style="display: flex; justify-content: between; margin-bottom: 0.5rem;">
+                                <span>On Time</span>
+                                <span>88%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 88%;"></div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <h4 style="color: var(--primary); margin-bottom: 0.5rem;">Achievements</h4>
+                            <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
+                                <div class="achievement-badge">
+                                    <i class="fas fa-star" style="color: gold;"></i>
+                                    <span>Top Performer</span>
+                                </div>
+                                <div class="achievement-badge">
+                                    <i class="fas fa-clock" style="color: var(--success);"></i>
+                                    <span>On Time Expert</span>
+                                </div>
+                                <div class="achievement-badge">
+                                    <i class="fas fa-award" style="color: var(--accent);"></i>
+                                    <span>Quality Master</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Schedule Tab -->
+            <div id="schedule-tab" class="tab-content">
+                <div class="task-list">
+                    <h3 style="color: var(--primary); margin-bottom: 1rem;">
+                        <i class="fas fa-calendar-alt"></i> Weekly Schedule
+                    </h3>
+                    
+                    <div class="time-slot">
+                        <div>
+                            <strong>Monday, Dec 18</strong>
+                            <p style="margin: 0; color: var(--gray);">4 services scheduled</p>
+                        </div>
+                        <span class="status-badge status-active">Full Day</span>
+                    </div>
+                    
+                    <div class="time-slot">
+                        <div>
+                            <strong>Tuesday, Dec 19</strong>
+                            <p style="margin: 0; color: var(--gray);">3 services scheduled</p>
+                        </div>
+                        <span class="status-badge status-active">8 AM - 5 PM</span>
+                    </div>
+                    
+                    <div class="time-slot">
+                        <div>
+                            <strong>Wednesday, Dec 20</strong>
+                            <p style="margin: 0; color: var(--gray);">5 services scheduled</p>
+                        </div>
+                        <span class="status-badge status-active">Full Day</span>
+                    </div>
+                    
+                    <div class="time-slot">
+                        <div>
+                            <strong>Thursday, Dec 21</strong>
+                            <p style="margin: 0; color: var(--gray);">2 services scheduled</p>
+                        </div>
+                        <span class="status-badge status-pending">8 AM - 2 PM</span>
+                    </div>
+                    
+                    <div class="time-slot">
+                        <div>
+                            <strong>Friday, Dec 22</strong>
+                            <p style="margin: 0; color: var(--gray);">4 services scheduled</p>
+                        </div>
+                        <span class="status-badge status-active">Full Day</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Performance Tab -->
+            <div id="performance-tab" class="tab-content">
+                <div class="task-grid">
+                    <div class="task-list">
+                        <h3 style="color: var(--primary); margin-bottom: 1rem;">
+                            <i class="fas fa-chart-bar"></i> Performance Analytics
+                        </h3>
+                        
+                        <div class="quick-stats">
+                            <div class="stat-item">
+                                <h3 style="color: var(--primary); margin: 0;">45</h3>
+                                <p style="margin: 0; color: var(--gray);">Services This Week</p>
+                            </div>
+                            <div class="stat-item">
+                                <h3 style="color: var(--primary); margin: 0;">92%</h3>
+                                <p style="margin: 0; color: var(--gray);">Efficiency Rate</p>
+                            </div>
+                            <div class="stat-item">
+                                <h3 style="color: var(--primary); margin: 0;">4.8</h3>
+                                <p style="margin: 0; color: var(--gray);">Avg. Rating</p>
+                            </div>
+                            <div class="stat-item">
+                                <h3 style="color: var(--primary); margin: 0;">38</h3>
+                                <p style="margin: 0; color: var(--gray);">Hours Worked</p>
+                            </div>
+                        </div>
+                        
+                        <div style="margin-top: 2rem;">
+                            <h4 style="color: var(--primary); margin-bottom: 1rem;">Service Types Completed</h4>
+                            <div style="background: var(--light); padding: 1rem; border-radius: 8px;">
+                                <div style="display: flex; justify-content: between; margin-bottom: 0.5rem;">
+                                    <span>Oil Changes</span>
+                                    <span>15</span>
+                                </div>
+                                <div style="display: flex; justify-content: between; margin-bottom: 0.5rem;">
+                                    <span>Brake Services</span>
+                                    <span>8</span>
+                                </div>
+                                <div style="display: flex; justify-content: between; margin-bottom: 0.5rem;">
+                                    <span>Tire Services</span>
+                                    <span>12</span>
+                                </div>
+                                <div style="display: flex; justify-content: between;">
+                                    <span>Other Services</span>
+                                    <span>10</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="performance-card">
+                        <h3 style="color: var(--primary); margin-bottom: 1rem;">Training Progress</h3>
+                        
+                        <div style="margin-bottom: 1.5rem;">
+                            <div style="display: flex; justify-content: between; margin-bottom: 0.5rem;">
+                                <span>Advanced Diagnostics</span>
+                                <span>85%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 85%;"></div>
+                            </div>
+                        </div>
+                        
+                        <div style="margin-bottom: 1.5rem;">
+                            <div style="display: flex; justify-content: between; margin-bottom: 0.5rem;">
+                                <span>Electric Vehicle Systems</span>
+                                <span>60%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 60%;"></div>
+                            </div>
+                        </div>
+                        
+                        <div style="margin-bottom: 1.5rem;">
+                            <div style="display: flex; justify-content: between; margin-bottom: 0.5rem;">
+                                <span>Customer Service</span>
+                                <span>95%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 95%;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Resources Tab -->
+            <div id="resources-tab" class="tab-content">
+                <div class="task-grid">
+                    <div class="task-list">
+                        <h3 style="color: var(--primary); margin-bottom: 1rem;">
+                            <i class="fas fa-tools"></i> Tools & Resources
+                        </h3>
+                        
+                        <div class="cards-grid">
+                            <div class="feature-card">
+                                <h3><i class="fas fa-book"></i> Service Manuals</h3>
+                                <p>Access technical documentation and repair guides</p>
+                                <button class="btn btn-primary" onclick="employeeAction('Service Manuals')">
+                                    Access Manuals
+                                </button>
+                            </div>
+                            <div class="feature-card">
+                                <h3><i class="fas fa-clipboard-check"></i> Quality Checklists</h3>
+                                <p>Standard operating procedures and quality checks</p>
+                                <button class="btn btn-primary" onclick="employeeAction('Quality Checklists')">
+                                    View Checklists
+                                </button>
+                            </div>
+                            <div class="feature-card">
+                                <h3><i class="fas fa-phone-alt"></i> Support Contacts</h3>
+                                <p>Technical support and emergency contacts</p>
+                                <button class="btn btn-primary" onclick="employeeAction('Support Contacts')">
+                                    View Contacts
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="performance-card">
+                        <h3 style="color: var(--primary); margin-bottom: 1rem;">Inventory Status</h3>
+                        
+                        <div class="inventory-item">
+                            <div>
+                                <strong>Brake Pads</strong>
+                                <p style="margin: 0; color: var(--gray);">Standard</p>
+                            </div>
+                            <div style="text-align: right;">
+                                <div class="stock-level">
+                                    <div class="stock-fill" style="width: 45%;"></div>
+                                </div>
+                                <small>45% in stock</small>
+                            </div>
+                        </div>
+                        
+                        <div class="inventory-item">
+                            <div>
+                                <strong>Engine Oil</strong>
+                                <p style="margin: 0; color: var(--gray);">Synthetic 5W-30</p>
+                            </div>
+                            <div style="text-align: right;">
+                                <div class="stock-level">
+                                    <div class="stock-fill" style="width: 80%;"></div>
+                                </div>
+                                <small>80% in stock</small>
+                            </div>
+                        </div>
+                        
+                        <div class="inventory-item">
+                            <div>
+                                <strong>Air Filters</strong>
+                                <p style="margin: 0; color: var(--gray);">Cabin & Engine</p>
+                            </div>
+                            <div style="text-align: right;">
+                                <div class="stock-level">
+                                    <div class="stock-fill" style="width: 30%;"></div>
+                                </div>
+                                <small>30% in stock</small>
+                            </div>
+                        </div>
+                        
+                        <div class="inventory-item">
+                            <div>
+                                <strong>Spark Plugs</strong>
+                                <p style="margin: 0; color: var(--gray);">Iridium</p>
+                            </div>
+                            <div style="text-align: right;">
+                                <div class="stock-level">
+                                    <div class="stock-fill" style="width: 65%;"></div>
+                                </div>
+                                <small>65% in stock</small>
+                            </div>
+                        </div>
+                        
+                        <button class="btn btn-primary" style="width: 100%; margin-top: 1rem;" onclick="employeeAction('Request Parts')">
+                            <i class="fas fa-shopping-cart"></i> Request Parts
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Klensec Auto</h3>
+                    <p>Employee Portal - Internal Use Only</p>
+                </div>
+                <div class="footer-column">
+                    <h3>Resources</h3>
+                    <ul>
+                        <li><a href="#">Service Manuals</a></li>
+                        <li><a href="#">Training Materials</a></li>
+                        <li><a href="#">HR Portal</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Support</h3>
+                    <ul>
+                        <li><a href="#">Technical Support</a></li>
+                        <li><a href="#">Manager Contact</a></li>
+                        <li><a href="#">Emergency Procedures</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 Klensec Auto. Employee Portal Access.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function logout() {
+            localStorage.removeItem('currentUser');
+            window.location.href = '../index.html';
+        }
+
+        function switchEmployeeTab(tabName) {
+            // Hide all tabs
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Remove active class from all tabs
+            document.querySelectorAll('.employee-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Show selected tab
+            document.getElementById(tabName + '-tab').classList.add('active');
+            
+            // Add active class to clicked tab
+            event.target.classList.add('active');
+        }
+
+        function toggleDetails(serviceId) {
+            const details = document.getElementById('details-' + serviceId);
+            details.classList.toggle('active');
+        }
+
+        function startService(serviceId) {
+            employeeAction('Start Service #' + serviceId);
+            // Update UI to show service in progress
+            const button = event.target;
+            button.textContent = 'In Progress';
+            button.classList.remove('btn-success');
+            button.classList.add('btn-warning');
+            button.disabled = true;
+        }
+
+        function prepareService(serviceId) {
+            employeeAction('Prepare Service #' + serviceId);
+        }
+
+        function viewReport(serviceId) {
+            employeeAction('View Report #' + serviceId);
+        }
+
+        function employeeAction(action) {
+            const app = new KlensecAutoApp();
+            app.showNotification(`Employee Action: ${action}`, 'info');
+            
+            // Simulate action processing
+            setTimeout(() => {
+                app.showNotification(`${action} completed successfully`, 'success');
+            }, 2000);
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const user = JSON.parse(localStorage.getItem('currentUser'));
+            if (!user || user.role !== 'employee') {
+                window.location.href = '../index.html';
+                return;
+            }
+
+            document.getElementById('employeeName').textContent = user.name;
+            initializePortal('employee');
+        });
+
+        // Make KlensecAutoApp available globally
+        class KlensecAutoApp {
+            showNotification(message, type = 'info') {
+                const notification = document.createElement('div');
+                notification.className = `notification notification-${type}`;
+                notification.innerHTML = `
+                    <span>${message}</span>
+                    <button class="notification-close">&times;</button>
+                `;
+                
+                document.body.appendChild(notification);
+                
+                notification.querySelector('.notification-close').addEventListener('click', () => {
+                    notification.remove();
+                });
+                
+                setTimeout(() => {
+                    if (notification.parentNode) {
+                        notification.remove();
+                    }
+                }, 5000);
+            }
+        }
+
+        function initializePortal(role) {
+            console.log(`Initializing ${role} portal...`);
+        }
+    </script>
+</body>
+</html>

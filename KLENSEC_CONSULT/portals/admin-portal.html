@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Portal - Klensec Auto</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../style.css">
+    <style>
+        .admin-dashboard { padding: 2rem 0; }
+        .admin-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 2rem; }
+        .system-overview { background: white; padding: 1.5rem; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+        .system-status { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem; margin-top: 1rem; }
+        .status-item { text-align: center; padding: 1rem; border-radius: 8px; transition: transform 0.3s; }
+        .status-item:hover { transform: translateY(-3px); }
+        .status-online { background: #e8f5e8; color: var(--success); border: 2px solid var(--success); }
+        .status-warning { background: #fff3cd; color: #856404; border: 2px solid #ffc107; }
+        .status-offline { background: #f8d7da; color: var(--error); border: 2px solid var(--error); }
+        
+        .revenue-chart { 
+            background: white; 
+            padding: 1.5rem; 
+            border-radius: 10px; 
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1); 
+            margin-top: 2rem; 
+        }
+        
+        .chart-container { 
+            height: 200px; 
+            background: linear-gradient(180deg, #f8f9fa 0%, white 100%);
+            border-radius: 8px;
+            padding: 1rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .chart-bars {
+            display: flex;
+            align-items: end;
+            justify-content: space-around;
+            height: 150px;
+            margin-top: 20px;
+        }
+        
+        .chart-bar {
+            width: 40px;
+            background: var(--accent);
+            border-radius: 4px 4px 0 0;
+            position: relative;
+            transition: height 0.3s ease;
+        }
+        
+        .chart-bar:hover {
+            background: var(--primary);
+        }
+        
+        .chart-label {
+            position: absolute;
+            bottom: -25px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 12px;
+            color: var(--gray);
+        }
+        
+        .quick-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+        
+        .stat-item {
+            background: white;
+            padding: 1rem;
+            border-radius: 8px;
+            border-left: 4px solid var(--accent);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .recent-activities {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            margin-top: 2rem;
+        }
+        
+        .activity-item {
+            display: flex;
+            align-items: center;
+            padding: 1rem;
+            border-bottom: 1px solid #eee;
+            gap: 1rem;
+        }
+        
+        .activity-item:last-child {
+            border-bottom: none;
+        }
+        
+        .activity-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent);
+        }
+        
+        .admin-tabs {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 0.5rem;
+        }
+        
+        .admin-tab {
+            padding: 0.75rem 1.5rem;
+            background: none;
+            border: none;
+            border-radius: 6px 6px 0 0;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+        
+        .admin-tab.active {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--accent);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+        
+        .service-metrics {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+        
+        .metric-card {
+            background: white;
+            padding: 1rem;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            border-top: 4px solid var(--accent);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-car"></i>
+                    <h1>Klensec <span>Auto</span> - Admin Portal</h1>
+                </div>
+                <div class="auth-buttons">
+                    <span style="color: white; margin-right: 1rem;">
+                        <i class="fas fa-user-shield"></i> 
+                        <strong id="adminName">Admin User</strong>
+                    </span>
+                    <button onclick="logout()" class="btn btn-login"><i class="fas fa-sign-out-alt"></i> Logout</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="dashboard-header">
+        <div class="container">
+            <h2><i class="fas fa-tachometer-alt"></i> Admin Dashboard</h2>
+            <p>Complete system management and business oversight</p>
+        </div>
+    </section>
+
+    <section class="admin-dashboard">
+        <div class="container">
+            <!-- Quick Stats -->
+            <div class="quick-stats">
+                <div class="stat-item">
+                    <div style="display: flex; justify-content: between; align-items: center;">
+                        <div>
+                            <h3 style="color: var(--primary); margin: 0;">₵45,680</h3>
+                            <p style="margin: 0; color: var(--gray);">Monthly Revenue</p>
+                        </div>
+                        <i class="fas fa-money-bill-wave" style="font-size: 2rem; color: var(--accent);"></i>
+                    </div>
+                </div>
+                <div class="stat-item">
+                    <div style="display: flex; justify-content: between; align-items: center;">
+                        <div>
+                            <h3 style="color: var(--primary); margin: 0;">156</h3>
+                            <p style="margin: 0; color: var(--gray);">Active Users</p>
+                        </div>
+                        <i class="fas fa-users" style="font-size: 2rem; color: var(--accent);"></i>
+                    </div>
+                </div>
+                <div class="stat-item">
+                    <div style="display: flex; justify-content: between; align-items: center;">
+                        <div>
+                            <h3 style="color: var(--primary); margin: 0;">24</h3>
+                            <p style="margin: 0; color: var(--gray);">Active Services</p>
+                        </div>
+                        <i class="fas fa-cogs" style="font-size: 2rem; color: var(--accent);"></i>
+                    </div>
+                </div>
+                <div class="stat-item">
+                    <div style="display: flex; justify-content: between; align-items: center;">
+                        <div>
+                            <h3 style="color: var(--primary); margin: 0;">96%</h3>
+                            <p style="margin: 0; color: var(--gray);">Satisfaction Rate</p>
+                        </div>
+                        <i class="fas fa-star" style="font-size: 2rem; color: var(--accent);"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Admin Tabs -->
+            <div class="admin-tabs">
+                <button class="admin-tab active" onclick="switchTab('overview')">
+                    <i class="fas fa-chart-pie"></i> Overview
+                </button>
+                <button class="admin-tab" onclick="switchTab('users')">
+                    <i class="fas fa-users-cog"></i> User Management
+                </button>
+                <button class="admin-tab" onclick="switchTab('services')">
+                    <i class="fas fa-concierge-bell"></i> Services
+                </button>
+                <button class="admin-tab" onclick="switchTab('reports')">
+                    <i class="fas fa-chart-bar"></i> Reports
+                </button>
+                <button class="admin-tab" onclick="switchTab('settings')">
+                    <i class="fas fa-cogs"></i> Settings
+                </button>
+            </div>
+
+            <!-- Overview Tab -->
+            <div id="overview-tab" class="tab-content active">
+                <div class="admin-grid">
+                    <div>
+                        <!-- Revenue Chart -->
+                        <div class="revenue-chart">
+                            <h3 style="color: var(--primary); margin-bottom: 1rem;">
+                                <i class="fas fa-chart-line"></i> Revenue Analytics
+                            </h3>
+                            <div class="chart-container">
+                                <div class="chart-bars">
+                                    <div class="chart-bar" style="height: 60%;">
+                                        <div class="chart-label">Mon</div>
+                                    </div>
+                                    <div class="chart-bar" style="height: 80%;">
+                                        <div class="chart-label">Tue</div>
+                                    </div>
+                                    <div class="chart-bar" style="height: 45%;">
+                                        <div class="chart-label">Wed</div>
+                                    </div>
+                                    <div class="chart-bar" style="height: 90%;">
+                                        <div class="chart-label">Thu</div>
+                                    </div>
+                                    <div class="chart-bar" style="height: 75%;">
+                                        <div class="chart-label">Fri</div>
+                                    </div>
+                                    <div class="chart-bar" style="height: 95%;">
+                                        <div class="chart-label">Sat</div>
+                                    </div>
+                                    <div class="chart-bar" style="height: 70%;">
+                                        <div class="chart-label">Sun</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Service Metrics -->
+                        <div class="system-overview" style="margin-top: 2rem;">
+                            <h3 style="color: var(--primary); margin-bottom: 1rem;">
+                                <i class="fas fa-tachometer-alt"></i> Service Performance
+                            </h3>
+                            <div class="service-metrics">
+                                <div class="metric-card">
+                                    <div class="stat-number" style="color: var(--accent);">45</div>
+                                    <p>Completed Today</p>
+                                </div>
+                                <div class="metric-card">
+                                    <div class="stat-number" style="color: var(--accent);">92%</div>
+                                    <p>On-Time Rate</p>
+                                </div>
+                                <div class="metric-card">
+                                    <div class="stat-number" style="color: var(--accent);">4.8</div>
+                                    <p>Avg. Rating</p>
+                                </div>
+                                <div class="metric-card">
+                                    <div class="stat-number" style="color: var(--accent);">12</div>
+                                    <p>In Progress</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <!-- System Status -->
+                        <div class="system-overview">
+                            <h3 style="color: var(--primary); margin-bottom: 1rem;">
+                                <i class="fas fa-server"></i> System Status
+                            </h3>
+                            <div class="system-status">
+                                <div class="status-item status-online">
+                                    <i class="fas fa-server" style="font-size: 2rem; margin-bottom: 0.5rem;"></i>
+                                    <div>Web Server</div>
+                                    <strong>Online</strong>
+                                </div>
+                                <div class="status-item status-online">
+                                    <i class="fas fa-database" style="font-size: 2rem; margin-bottom: 0.5rem;"></i>
+                                    <div>Database</div>
+                                    <strong>Active</strong>
+                                </div>
+                                <div class="status-item status-online">
+                                    <i class="fas fa-shield-alt" style="font-size: 2rem; margin-bottom: 0.5rem;"></i>
+                                    <div>Security</div>
+                                    <strong>Secure</strong>
+                                </div>
+                                <div class="status-item status-warning">
+                                    <i class="fas fa-hdd" style="font-size: 2rem; margin-bottom: 0.5rem;"></i>
+                                    <div>Storage</div>
+                                    <strong>65% Used</strong>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Quick Actions -->
+                        <div class="system-overview" style="margin-top: 2rem;">
+                            <h3 style="color: var(--primary); margin-bottom: 1rem;">
+                                <i class="fas fa-bolt"></i> Quick Actions
+                            </h3>
+                            <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+                                <button class="btn btn-primary" onclick="adminAction('Add User')">
+                                    <i class="fas fa-user-plus"></i> Add New User
+                                </button>
+                                <button class="btn btn-primary" onclick="adminAction('Generate Report')">
+                                    <i class="fas fa-file-export"></i> Generate Report
+                                </button>
+                                <button class="btn btn-primary" onclick="adminAction('System Settings')">
+                                    <i class="fas fa-cog"></i> System Settings
+                                </button>
+                                <button class="btn btn-primary" onclick="adminAction('Backup')">
+                                    <i class="fas fa-backup"></i> Backup System
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Activities -->
+                <div class="recent-activities">
+                    <h3 style="color: var(--primary); margin-bottom: 1rem;">
+                        <i class="fas fa-history"></i> Recent Activities
+                    </h3>
+                    <div class="activity-item">
+                        <div class="activity-icon">
+                            <i class="fas fa-user-plus"></i>
+                        </div>
+                        <div style="flex: 1;">
+                            <strong>New user registration</strong>
+                            <p>Mike Johnson registered as a new client</p>
+                        </div>
+                        <span style="color: var(--gray); font-size: 0.9rem;">2 hours ago</span>
+                    </div>
+                    <div class="activity-item">
+                        <div class="activity-icon">
+                            <i class="fas fa-tools"></i>
+                        </div>
+                        <div style="flex: 1;">
+                            <strong>Service completed</strong>
+                            <p>Oil change service completed for Range Rover</p>
+                        </div>
+                        <span style="color: var(--gray); font-size: 0.9rem;">4 hours ago</span>
+                    </div>
+                    <div class="activity-item">
+                        <div class="activity-icon">
+                            <i class="fas fa-money-bill-wave"></i>
+                        </div>
+                        <div style="flex: 1;">
+                            <strong>Payment received</strong>
+                            <p>Payment of ₵450 received from Sarah Wilson</p>
+                        </div>
+                        <span style="color: var(--gray); font-size: 0.9rem;">6 hours ago</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- User Management Tab -->
+            <div id="users-tab" class="tab-content">
+                <div class="system-overview">
+                    <div style="display: flex; justify-content: between; align-items: center; margin-bottom: 1rem;">
+                        <h3 style="color: var(--primary); margin: 0;">
+                            <i class="fas fa-users-cog"></i> User Management
+                        </h3>
+                        <button class="btn btn-primary" onclick="adminAction('Add User')">
+                            <i class="fas fa-user-plus"></i> Add New User
+                        </button>
+                    </div>
+                    
+                    <div class="data-table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>User</th>
+                                    <th>Email</th>
+                                    <th>Role</th>
+                                    <th>Status</th>
+                                    <th>Last Active</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>
+                                        <div style="display: flex; align-items: center; gap: 0.5rem;">
+                                            <div class="user-avatar">JC</div>
+                                            <div>
+                                                <strong>John Client</strong>
+                                                <p style="margin: 0; color: var(--gray); font-size: 0.9rem;">Client</p>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>john@example.com</td>
+                                    <td><span class="status-badge status-active">Client</span></td>
+                                    <td><span class="status-badge status-active">Active</span></td>
+                                    <td>2 hours ago</td>
+                                    <td class="action-buttons">
+                                        <button class="btn btn-sm btn-primary" onclick="editUser(1)">Edit</button>
+                                        <button class="btn btn-sm btn-warning" onclick="suspendUser(1)">Suspend</button>
+                                        <button class="btn btn-sm btn-danger" onclick="deleteUser(1)">Delete</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div style="display: flex; align-items: center; gap: 0.5rem;">
+                                            <div class="user-avatar">JT</div>
+                                            <div>
+                                                <strong>Jane Technician</strong>
+                                                <p style="margin: 0; color: var(--gray); font-size: 0.9rem;">Employee</p>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>jane@example.com</td>
+                                    <td><span class="status-badge" style="background: #e9c46a; color: #333;">Employee</span></td>
+                                    <td><span class="status-badge status-active">Active</span></td>
+                                    <td>1 hour ago</td>
+                                    <td class="action-buttons">
+                                        <button class="btn btn-sm btn-primary" onclick="editUser(2)">Edit</button>
+                                        <button class="btn btn-sm btn-warning" onclick="suspendUser(2)">Suspend</button>
+                                        <button class="btn btn-sm btn-danger" onclick="deleteUser(2)">Delete</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div style="display: flex; align-items: center; gap: 0.5rem;">
+                                            <div class="user-avatar">MJ</div>
+                                            <div>
+                                                <strong>Mike Johnson</strong>
+                                                <p style="margin: 0; color: var(--gray); font-size: 0.9rem;">Client</p>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>mike@example.com</td>
+                                    <td><span class="status-badge status-active">Client</span></td>
+                                    <td><span class="status-badge status-active">Active</span></td>
+                                    <td>3 days ago</td>
+                                    <td class="action-buttons">
+                                        <button class="btn btn-sm btn-primary" onclick="editUser(3)">Edit</button>
+                                        <button class="btn btn-sm btn-warning" onclick="suspendUser(3)">Suspend</button>
+                                        <button class="btn btn-sm btn-danger" onclick="deleteUser(3)">Delete</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Services Tab -->
+            <div id="services-tab" class="tab-content">
+                <div class="system-overview">
+                    <h3 style="color: var(--primary); margin-bottom: 1rem;">
+                        <i class="fas fa-concierge-bell"></i> Service Management
+                    </h3>
+                    
+                    <div class="service-metrics">
+                        <div class="metric-card">
+                            <div class="stat-number" style="color: var(--accent);">12</div>
+                            <p>Active Services</p>
+                        </div>
+                        <div class="metric-card">
+                            <div class="stat-number" style="color: var(--accent);">45</div>
+                            <p>Completed Today</p>
+                        </div>
+                        <div class="metric-card">
+                            <div class="stat-number" style="color: var(--accent);">8</div>
+                            <p>Pending</p>
+                        </div>
+                        <div class="metric-card">
+                            <div class="stat-number" style="color: var(--accent);">₵8,450</div>
+                            <p>Today's Revenue</p>
+                        </div>
+                    </div>
+
+                    <div style="margin-top: 2rem;">
+                        <h4 style="color: var(--primary); margin-bottom: 1rem;">Active Services</h4>
+                        <div class="data-table-container">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Service ID</th>
+                                        <th>Client</th>
+                                        <th>Service Type</th>
+                                        <th>Assigned To</th>
+                                        <th>Status</th>
+                                        <th>Progress</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>#001</td>
+                                        <td>John Client</td>
+                                        <td>Oil Change</td>
+                                        <td>Jane Technician</td>
+                                        <td><span class="status-badge status-active">In Progress</span></td>
+                                        <td>
+                                            <div class="progress-bar">
+                                                <div class="progress-fill" style="width: 75%;"></div>
+                                            </div>
+                                        </td>
+                                        <td class="action-buttons">
+                                            <button class="btn btn-sm btn-primary">View</button>
+                                            <button class="btn btn-sm btn-warning">Update</button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>#002</td>
+                                        <td>Mike Johnson</td>
+                                        <td>Brake Service</td>
+                                        <td>John Mechanic</td>
+                                        <td><span class="status-badge status-pending">Scheduled</span></td>
+                                        <td>
+                                            <div class="progress-bar">
+                                                <div class="progress-fill" style="width: 20%;"></div>
+                                            </div>
+                                        </td>
+                                        <td class="action-buttons">
+                                            <button class="btn btn-sm btn-primary">View</button>
+                                            <button class="btn btn-sm btn-warning">Update</button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Reports Tab -->
+            <div id="reports-tab" class="tab-content">
+                <div class="system-overview">
+                    <h3 style="color: var(--primary); margin-bottom: 1rem;">
+                        <i class="fas fa-chart-bar"></i> Business Reports
+                    </h3>
+                    
+                    <div class="cards-grid">
+                        <div class="feature-card">
+                            <h3><i class="fas fa-money-bill-wave"></i> Financial Reports</h3>
+                            <p>Revenue, expenses, and profit analysis</p>
+                            <button class="btn btn-primary" onclick="generateReport('financial')">
+                                Generate Report
+                            </button>
+                        </div>
+                        <div class="feature-card">
+                            <h3><i class="fas fa-users"></i> User Analytics</h3>
+                            <p>User growth, activity, and engagement</p>
+                            <button class="btn btn-primary" onclick="generateReport('users')">
+                                Generate Report
+                            </button>
+                        </div>
+                        <div class="feature-card">
+                            <h3><i class="fas fa-tools"></i> Service Reports</h3>
+                            <p>Service performance and efficiency</p>
+                            <button class="btn btn-primary" onclick="generateReport('services')">
+                                Generate Report
+                            </button>
+                        </div>
+                        <div class="feature-card">
+                            <h3><i class="fas fa-star"></i> Satisfaction Reports</h3>
+                            <p>Customer feedback and ratings</p>
+                            <button class="btn btn-primary" onclick="generateReport('satisfaction')">
+                                Generate Report
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Settings Tab -->
+            <div id="settings-tab" class="tab-content">
+                <div class="system-overview">
+                    <h3 style="color: var(--primary); margin-bottom: 1rem;">
+                        <i class="fas fa-cogs"></i> System Configuration
+                    </h3>
+                    
+                    <div class="cards-grid">
+                        <div class="feature-card">
+                            <h3><i class="fas fa-sliders-h"></i> General Settings</h3>
+                            <p>Configure system preferences and defaults</p>
+                            <button class="btn btn-primary" onclick="adminAction('General Settings')">
+                                Configure
+                            </button>
+                        </div>
+                        <div class="feature-card">
+                            <h3><i class="fas fa-shield-alt"></i> Security Settings</h3>
+                            <p>Manage security policies and access controls</p>
+                            <button class="btn btn-primary" onclick="adminAction('Security Settings')">
+                                Configure
+                            </button>
+                        </div>
+                        <div class="feature-card">
+                            <h3><i class="fas fa-bell"></i> Notification Settings</h3>
+                            <p>Configure alerts and notification preferences</p>
+                            <button class="btn btn-primary" onclick="adminAction('Notification Settings')">
+                                Configure
+                            </button>
+                        </div>
+                        <div class="feature-card">
+                            <h3><i class="fas fa-database"></i> Database Management</h3>
+                            <p>Backup, restore, and optimize database</p>
+                            <button class="btn btn-primary" onclick="adminAction('Database Management')">
+                                Manage
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Klensec Auto</h3>
+                    <p>Admin Portal - System Management</p>
+                </div>
+                <div class="footer-column">
+                    <h3>System</h3>
+                    <ul>
+                        <li><a href="#">Server Status</a></li>
+                        <li><a href="#">Database</a></li>
+                        <li><a href="#">Logs</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Management</h3>
+                    <ul>
+                        <li><a href="#">User Management</a></li>
+                        <li><a href="#">System Settings</a></li>
+                        <li><a href="#">Security</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 Klensec Auto. Administrator Portal Access.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function logout() {
+            localStorage.removeItem('currentUser');
+            window.location.href = '../index.html';
+        }
+
+        function switchTab(tabName) {
+            // Hide all tabs
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Remove active class from all tabs
+            document.querySelectorAll('.admin-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Show selected tab
+            document.getElementById(tabName + '-tab').classList.add('active');
+            
+            // Add active class to clicked tab
+            event.target.classList.add('active');
+        }
+
+        function adminAction(action) {
+            const app = new KlensecAutoApp();
+            app.showNotification(`Admin Action: ${action}`, 'info');
+            
+            // Simulate action processing
+            setTimeout(() => {
+                app.showNotification(`${action} completed successfully`, 'success');
+            }, 2000);
+        }
+
+        function editUser(userId) {
+            adminAction(`Edit User #${userId}`);
+        }
+
+        function suspendUser(userId) {
+            adminAction(`Suspend User #${userId}`);
+        }
+
+        function deleteUser(userId) {
+            if (confirm('Are you sure you want to delete this user?')) {
+                adminAction(`Delete User #${userId}`);
+            }
+        }
+
+        function generateReport(type) {
+            adminAction(`Generate ${type} Report`);
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const user = JSON.parse(localStorage.getItem('currentUser'));
+            if (!user || user.role !== 'admin') {
+                window.location.href = '../index.html';
+                return;
+            }
+
+            document.getElementById('adminName').textContent = user.name;
+            initializePortal('admin');
+            
+            // Add hover effects to chart bars
+            document.querySelectorAll('.chart-bar').forEach(bar => {
+                bar.addEventListener('mouseenter', function() {
+                    const height = this.style.height;
+                    this.style.height = (parseInt(height) + 10) + '%';
+                });
+                
+                bar.addEventListener('mouseleave', function() {
+                    const height = this.style.height;
+                    this.style.height = (parseInt(height) - 10) + '%';
+                });
+            });
+        });
+
+        // Make KlensecAutoApp available globally
+        class KlensecAutoApp {
+            showNotification(message, type = 'info') {
+                const notification = document.createElement('div');
+                notification.className = `notification notification-${type}`;
+                notification.innerHTML = `
+                    <span>${message}</span>
+                    <button class="notification-close">&times;</button>
+                `;
+                
+                document.body.appendChild(notification);
+                
+                notification.querySelector('.notification-close').addEventListener('click', () => {
+                    notification.remove();
+                });
+                
+                setTimeout(() => {
+                    if (notification.parentNode) {
+                        notification.remove();
+                    }
+                }, 5000);
+            }
+        }
+
+        function initializePortal(role) {
+            console.log(`Initializing ${role} portal...`);
+        }
+    </script>
+</body>
+</html>

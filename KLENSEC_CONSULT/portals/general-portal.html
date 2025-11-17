@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>General Portal - Klensec Auto</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../style.css">
+    <style>
+        .general-hero {
+            background: linear-gradient(rgba(26, 58, 95, 0.85), rgba(26, 58, 95, 0.9)), url('https://images.unsplash.com/photo-1486496572940-2bb2341fdbdf?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+        }
+        .info-cards {
+            padding: 4rem 0;
+        }
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        .info-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+        .info-card:hover {
+            transform: translateY(-5px);
+        }
+        .info-card h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .info-card h3 i {
+            color: var(--accent);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-car"></i>
+                    <h1>Klensec <span>Auto</span></h1>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="../index.html"><i class="fas fa-home"></i> Home</a></li>
+                        <li><a href="../pages/about.html"><i class="fas fa-info-circle"></i> About</a></li>
+                        <li><a href="../pages/services.html"><i class="fas fa-concierge-bell"></i> Services</a></li>
+                        <li><a href="../pages/contact.html"><i class="fas fa-phone"></i> Contact</a></li>
+                    </ul>
+                </nav>
+                <div class="auth-buttons">
+                    <a href="../index.html" class="btn btn-login"><i class="fas fa-sign-in-alt"></i> Login</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="general-hero">
+        <div class="container">
+            <h2>Welcome to Klensec Auto General Portal</h2>
+            <p>Explore our services, learn about our company, and discover why we're the premier automotive service provider</p>
+        </div>
+    </section>
+
+    <section class="info-cards">
+        <div class="container">
+            <div class="info-grid">
+                <div class="info-card">
+                    <h3><i class="fas fa-clock"></i> Business Hours</h3>
+                    <p><strong>Monday - Friday:</strong> 7:00 AM - 9:00 PM</p>
+                    <p><strong>Saturday:</strong> 8:00 AM - 6:00 PM</p>
+                    <p><strong>Sunday:</strong> 9:00 AM - 4:00 PM</p>
+                    <button class="btn btn-primary" style="margin-top: 1rem;">View Full Schedule</button>
+                </div>
+                <div class="info-card">
+                    <h3><i class="fas fa-map-marker-alt"></i> Our Location</h3>
+                    <p>123 Automotive Avenue<br>Accra, Ghana</p>
+                    <p><strong>Phone:</strong> +233 123 456 789</p>
+                    <p><strong>Email:</strong> info@klensecauto.com</p>
+                    <button class="btn btn-primary" style="margin-top: 1rem;">Get Directions</button>
+                </div>
+                <div class="info-card">
+                    <h3><i class="fas fa-star"></i> Why Choose Us?</h3>
+                    <ul style="list-style: none; padding: 0;">
+                        <li>✓ Certified Technicians</li>
+                        <li>✓ Genuine Parts</li>
+                        <li>✓ 24/7 Roadside Assistance</li>
+                        <li>✓ Competitive Pricing</li>
+                        <li>✓ Luxury Vehicle Specialists</li>
+                    </ul>
+                    <button class="btn btn-primary" style="margin-top: 1rem;">Learn More</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="portals">
+        <div class="container">
+            <div class="section-title">
+                <h2>Quick Actions</h2>
+                <p>Access our specialized portals for enhanced services</p>
+            </div>
+            <div class="portal-cards">
+                <div class="portal-card">
+                    <div class="portal-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3>Become a Client</h3>
+                    <p>Register as a client to access exclusive services, appointment scheduling, and service history.</p>
+                    <button class="btn btn-portal">Register Now</button>
+                </div>
+                <div class="portal-card">
+                    <div class="portal-icon">
+                        <i class="fas fa-calendar-check"></i>
+                    </div>
+                    <h3>Book Appointment</h3>
+                    <p>Schedule your vehicle service appointment online with our easy booking system.</p>
+                    <button class="btn btn-portal">Book Now</button>
+                </div>
+                <div class="portal-card">
+                    <div class="portal-icon">
+                        <i class="fas fa-question-circle"></i>
+                    </div>
+                    <h3>Get Support</h3>
+                    <p>Need assistance? Our support team is ready to help with any questions or concerns.</p>
+                    <button class="btn btn-portal">Contact Support</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Klensec Auto</h3>
+                    <p>Premium automotive services powered by Klensec Technology (USA) and operated by Klensec Consult in Ghana.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="../index.html">Home</a></li>
+                        <li><a href="../pages/about.html">About Us</a></li>
+                        <li><a href="../pages/services.html">Services</a></li>
+                        <li><a href="../pages/contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Our Portals</h3>
+                    <ul>
+                        <li><a href="general-portal.html">General Access</a></li>
+                        <li><a href="../index.html">Client Portal</a></li>
+                        <li><a href="../index.html">Employee Portal</a></li>
+                        <li><a href="../index.html">Admin Portal</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 Klensec Auto. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Enhanced button functionality for general portal
+        document.addEventListener('DOMContentLoaded', function() {
+            // All buttons will now show notifications and have loading states
+            document.querySelectorAll('button, .btn, a.btn').forEach(button => {
+                if (!button.hasAttribute('data-no-action') && button.getAttribute('href') !== '../index.html') {
+                    button.addEventListener('click', function(e) {
+                        if (this.getAttribute('href') === '#' || this.type === 'button') {
+                            e.preventDefault();
+                            
+                            const buttonText = this.textContent.trim() || 'Action';
+                            
+                            // Show loading state
+                            this.classList.add('loading');
+                            
+                            // Show notification
+                            showNotification(`Processing: ${buttonText}`, 'info');
+                            
+                            // Simulate action completion
+                            setTimeout(() => {
+                                this.classList.remove('loading');
+                                showNotification(`Completed: ${buttonText}`, 'success');
+                            }, 1500);
+                        }
+                    });
+                }
+            });
+        });
+
+        function showNotification(message, type = 'info') {
+            // Same notification function as main script
+            const notification = document.createElement('div');
+            notification.className = `notification notification-${type}`;
+            notification.innerHTML = `
+                <span>${message}</span>
+                <button class="notification-close">&times;</button>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.remove();
+            }, 3000);
+            
+            notification.querySelector('.notification-close').addEventListener('click', () => {
+                notification.remove();
+            });
+        }
+    </script>
+</body>
+</html>
